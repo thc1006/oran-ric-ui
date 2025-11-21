@@ -1,0 +1,33 @@
+{
+  "name": "@oran-ric-ui/main-dashboard",
+  "version": "2.0.0",
+  "description": "O-RAN RIC Platform Main Dashboard - Unified control center for RIC management",
+  "main": "api_server.py",
+  "scripts": {
+    "start": "python3 api_server.py",
+    "dev": "python3 api_server.py",
+    "build": "docker build -t oran-ric-ui/main-dashboard:latest .",
+    "test": "pytest tests/"
+  },
+  "keywords": [
+    "oran",
+    "ric",
+    "dashboard",
+    "kubernetes",
+    "xapp"
+  ],
+  "author": "Tsai Hsiu-Chi (thc1006)",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "flask": "^3.0.0",
+    "flask-cors": "^4.0.0",
+    "gunicorn": "^21.2.0"
+  },
+  "devDependencies": {
+    "pytest": "^7.4.0"
+  },
+  "engines": {
+    "python": ">=3.11",
+    "node": ">=18.0.0"
+  }
+}

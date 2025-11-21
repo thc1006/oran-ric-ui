@@ -1,0 +1,221 @@
+/**
+ * Material Design Variables and Theming
+ * Version: 2.0.0
+ * Based on Material Design 3 / Google's Material You
+ */
+
+:root {
+    /* Primary Color Palette - Deep Purple (O-RAN brand) */
+    --md-primary-10: #1a0e2e;
+    --md-primary-20: #311b5f;
+    --md-primary-30: #48298f;
+    --md-primary-40: #5f37bf;
+    --md-primary-50: #673ab7;  /* Primary */
+    --md-primary-60: #8561c5;
+    --md-primary-70: #9f7ad3;
+    --md-primary-80: #b99be0;
+    --md-primary-90: #d3bcee;
+    --md-primary-95: #e9dcf7;
+    --md-primary-99: #fdfbff;
+
+    /* Secondary Color Palette - Amber (Accent) */
+    --md-secondary-10: #251a00;
+    --md-secondary-20: #3e2e00;
+    --md-secondary-30: #594400;
+    --md-secondary-40: #755a00;
+    --md-secondary-50: #ffc107;  /* Secondary */
+    --md-secondary-60: #ffd54f;
+    --md-secondary-70: #ffe082;
+    --md-secondary-80: #ffecb3;
+    --md-secondary-90: #fff8e1;
+    --md-secondary-95: #fffbf5;
+    --md-secondary-99: #fffbff;
+
+    /* Tertiary Color Palette - Teal */
+    --md-tertiary-10: #002021;
+    --md-tertiary-20: #003738;
+    --md-tertiary-30: #004f50;
+    --md-tertiary-40: #006a6b;
+    --md-tertiary-50: #009688;  /* Tertiary */
+    --md-tertiary-60: #26a69a;
+    --md-tertiary-70: #4db6ac;
+    --md-tertiary-80: #80cbc4;
+    --md-tertiary-90: #b2dfdb;
+    --md-tertiary-95: #d8efed;
+    --md-tertiary-99: #f5fffd;
+
+    /* Error Color Palette */
+    --md-error-10: #410002;
+    --md-error-20: #690005;
+    --md-error-30: #93000a;
+    --md-error-40: #ba1a1a;
+    --md-error-50: #f44336;  /* Error */
+    --md-error-60: #ff5449;
+    --md-error-70: #ff897d;
+    --md-error-80: #ffb4ab;
+    --md-error-90: #ffdad6;
+    --md-error-95: #ffedea;
+    --md-error-99: #fffbff;
+
+    /* Neutral Color Palette */
+    --md-neutral-0: #000000;
+    --md-neutral-10: #1c1b1f;
+    --md-neutral-20: #313033;
+    --md-neutral-30: #484649;
+    --md-neutral-40: #605d62;
+    --md-neutral-50: #79767a;
+    --md-neutral-60: #938f94;
+    --md-neutral-70: #aeaaae;
+    --md-neutral-80: #c9c5ca;
+    --md-neutral-90: #e6e1e5;
+    --md-neutral-95: #f4eff4;
+    --md-neutral-98: #fdf7fd;
+    --md-neutral-99: #fffbfe;
+    --md-neutral-100: #ffffff;
+
+    /* Neutral Variant Color Palette */
+    --md-neutral-variant-0: #000000;
+    --md-neutral-variant-10: #1d1a22;
+    --md-neutral-variant-20: #322f37;
+    --md-neutral-variant-30: #49454f;
+    --md-neutral-variant-40: #605d66;
+    --md-neutral-variant-50: #79767f;
+    --md-neutral-variant-60: #938f99;
+    --md-neutral-variant-70: #aea9b4;
+    --md-neutral-variant-80: #cac4cf;
+    --md-neutral-variant-90: #e7e0eb;
+    --md-neutral-variant-95: #f5eefa;
+    --md-neutral-variant-98: #fdf7ff;
+    --md-neutral-variant-99: #fffbfe;
+    --md-neutral-variant-100: #ffffff;
+
+    /* Semantic Colors (Success, Warning, Info) */
+    --md-success: #4caf50;
+    --md-success-container: #c8e6c9;
+    --md-warning: #ff9800;
+    --md-warning-container: #ffe0b2;
+    --md-info: #2196f3;
+    --md-info-container: #bbdefb;
+
+    /* Surface Colors */
+    --md-surface-dim: #ded8e1;
+    --md-surface: #fef7ff;
+    --md-surface-bright: #fef7ff;
+    --md-surface-container-lowest: #ffffff;
+    --md-surface-container-low: #f7f2fa;
+    --md-surface-container: #f3edf7;
+    --md-surface-container-high: #ece6f0;
+    --md-surface-container-highest: #e6e0e9;
+
+    /* Text Colors */
+    --md-on-primary: #ffffff;
+    --md-on-secondary: #000000;
+    --md-on-tertiary: #ffffff;
+    --md-on-error: #ffffff;
+    --md-on-background: #1c1b1f;
+    --md-on-surface: #1c1b1f;
+    --md-on-surface-variant: #49454f;
+
+    /* Shadow and Elevation */
+    --md-shadow-01: 0 1px 2px 0 rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+    --md-shadow-02: 0 1px 2px 0 rgba(0, 0, 0, 0.3), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+    --md-shadow-03: 0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+    --md-shadow-04: 0 6px 10px 4px rgba(0, 0, 0, 0.15), 0 2px 3px 0 rgba(0, 0, 0, 0.3);
+    --md-shadow-05: 0 8px 12px 6px rgba(0, 0, 0, 0.15), 0 4px 4px 0 rgba(0, 0, 0, 0.3);
+
+    /* Typography Scale */
+    --md-display-large-size: 57px;
+    --md-display-large-weight: 400;
+    --md-display-large-line-height: 64px;
+
+    --md-display-medium-size: 45px;
+    --md-display-medium-weight: 400;
+    --md-display-medium-line-height: 52px;
+
+    --md-display-small-size: 36px;
+    --md-display-small-weight: 400;
+    --md-display-small-line-height: 44px;
+
+    --md-headline-large-size: 32px;
+    --md-headline-large-weight: 400;
+    --md-headline-large-line-height: 40px;
+
+    --md-headline-medium-size: 28px;
+    --md-headline-medium-weight: 400;
+    --md-headline-medium-line-height: 36px;
+
+    --md-headline-small-size: 24px;
+    --md-headline-small-weight: 400;
+    --md-headline-small-line-height: 32px;
+
+    --md-title-large-size: 22px;
+    --md-title-large-weight: 400;
+    --md-title-large-line-height: 28px;
+
+    --md-title-medium-size: 16px;
+    --md-title-medium-weight: 500;
+    --md-title-medium-line-height: 24px;
+
+    --md-title-small-size: 14px;
+    --md-title-small-weight: 500;
+    --md-title-small-line-height: 20px;
+
+    --md-body-large-size: 16px;
+    --md-body-large-weight: 400;
+    --md-body-large-line-height: 24px;
+
+    --md-body-medium-size: 14px;
+    --md-body-medium-weight: 400;
+    --md-body-medium-line-height: 20px;
+
+    --md-body-small-size: 12px;
+    --md-body-small-weight: 400;
+    --md-body-small-line-height: 16px;
+
+    --md-label-large-size: 14px;
+    --md-label-large-weight: 500;
+    --md-label-large-line-height: 20px;
+
+    --md-label-medium-size: 12px;
+    --md-label-medium-weight: 500;
+    --md-label-medium-line-height: 16px;
+
+    --md-label-small-size: 11px;
+    --md-label-small-weight: 500;
+    --md-label-small-line-height: 16px;
+
+    /* Shape */
+    --md-shape-none: 0;
+    --md-shape-extra-small: 4px;
+    --md-shape-small: 8px;
+    --md-shape-medium: 12px;
+    --md-shape-large: 16px;
+    --md-shape-extra-large: 28px;
+    --md-shape-full: 9999px;
+
+    /* Spacing (8px baseline grid) */
+    --md-spacing-xs: 4px;
+    --md-spacing-sm: 8px;
+    --md-spacing-md: 16px;
+    --md-spacing-lg: 24px;
+    --md-spacing-xl: 32px;
+    --md-spacing-xxl: 48px;
+
+    /* Transitions */
+    --md-transition-duration-short: 100ms;
+    --md-transition-duration-medium: 250ms;
+    --md-transition-duration-long: 500ms;
+    --md-transition-easing-standard: cubic-bezier(0.4, 0.0, 0.2, 1);
+    --md-transition-easing-decelerate: cubic-bezier(0.0, 0.0, 0.2, 1);
+    --md-transition-easing-accelerate: cubic-bezier(0.4, 0.0, 1, 1);
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+    --md-primary: var(--md-primary-80);
+    --md-on-primary: var(--md-primary-20);
+    --md-surface: #1c1b1f;
+    --md-on-surface: #e6e1e5;
+    --md-background: #1c1b1f;
+    --md-on-background: #e6e1e5;
+}

@@ -1,0 +1,96 @@
+/**
+ * O-RAN RIC Shared Styles - Main Entry Point
+ * Version: 2.0.0
+ */
+
+/* Import Material Design foundation */
+@import url('material-design.css');
+
+/* Import O-RAN theme */
+@import url('oran-theme.css');
+
+/* Global Resets and Base Styles */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: var(--md-body-large-size);
+    line-height: var(--md-body-large-line-height);
+    color: var(--oran-text-primary);
+    background-color: var(--oran-bg-primary);
+}
+
+/* Typography Utilities */
+.md-display-large {
+    font-size: var(--md-display-large-size);
+    font-weight: var(--md-display-large-weight);
+    line-height: var(--md-display-large-line-height);
+}
+
+.md-headline-medium {
+    font-size: var(--md-headline-medium-size);
+    font-weight: var(--md-headline-medium-weight);
+    line-height: var(--md-headline-medium-line-height);
+}
+
+.md-title-large {
+    font-size: var(--md-title-large-size);
+    font-weight: var(--md-title-large-weight);
+    line-height: var(--md-title-large-line-height);
+}
+
+.md-body-medium {
+    font-size: var(--md-body-medium-size);
+    font-weight: var(--md-body-medium-weight);
+    line-height: var(--md-body-medium-line-height);
+}
+
+.md-label-large {
+    font-size: var(--md-label-large-size);
+    font-weight: var(--md-label-large-weight);
+    line-height: var(--md-label-large-line-height);
+}
+
+/* Spacing Utilities */
+.m-0 { margin: 0; }
+.m-1 { margin: var(--md-spacing-xs); }
+.m-2 { margin: var(--md-spacing-sm); }
+.m-3 { margin: var(--md-spacing-md); }
+.m-4 { margin: var(--md-spacing-lg); }
+.m-5 { margin: var(--md-spacing-xl); }
+
+.p-0 { padding: 0; }
+.p-1 { padding: var(--md-spacing-xs); }
+.p-2 { padding: var(--md-spacing-sm); }
+.p-3 { padding: var(--md-spacing-md); }
+.p-4 { padding: var(--md-spacing-lg); }
+.p-5 { padding: var(--md-spacing-xl); }
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--md-surface-container-low);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--md-neutral-variant-50);
+    border-radius: var(--md-shape-extra-small);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--md-neutral-variant-40);
+}

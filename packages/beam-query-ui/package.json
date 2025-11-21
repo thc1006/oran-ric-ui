@@ -1,0 +1,30 @@
+{
+  "name": "@oran-ric-ui/beam-query-ui",
+  "version": "2.0.0",
+  "description": "Beam KPI Query Dashboard - Real-time beam performance monitoring",
+  "main": "wsgi_app.py",
+  "scripts": {
+    "start": "python3 server.py 8888",
+    "dev": "python3 server.py 8888",
+    "prod": "gunicorn --bind 0.0.0.0:8888 --workers 4 --timeout 30 wsgi_app:application",
+    "build": "docker build -t oran-ric-ui/beam-query-ui:latest .",
+    "test": "python3 -m pytest tests/"
+  },
+  "keywords": [
+    "oran",
+    "ric",
+    "beam",
+    "kpi",
+    "5g-nr",
+    "beamforming"
+  ],
+  "author": "Tsai Hsiu-Chi (thc1006)",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "gunicorn": "^21.2.0"
+  },
+  "engines": {
+    "python": ">=3.11",
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,101 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: main-dashboard
+  namespace: ricxapp
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: dashboard-reader
+rules:
+- apiGroups: [""]
+  resources: ["pods", "services", "namespaces"]
+  verbs: ["get", "list"]
+- apiGroups: ["apps"]
+  resources: ["deployments"]
+  verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: dashboard-reader-binding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: dashboard-reader
+subjects:
+- kind: ServiceAccount
+  name: main-dashboard
+  namespace: ricxapp
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: main-dashboard
+  namespace: ricxapp
+  labels:
+    app: main-dashboard
+    version: v2.0.0
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: main-dashboard
+  template:
+    metadata:
+      labels:
+        app: main-dashboard
+        version: v2.0.0
+    spec:
+      serviceAccountName: main-dashboard
+      containers:
+      - name: main-dashboard
+        image: oran-ric-ui/main-dashboard:2.0.0
+        ports:
+        - containerPort: 5000
+          name: http
+        env:
+        - name: PORT
+          value: "5000"
+        - name: GRAFANA_URL
+          value: "http://grafana:3000"
+        - name: BEAM_QUERY_URL
+          value: "http://beam-query-ui:8888"
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 10
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: main-dashboard
+  namespace: ricxapp
+  labels:
+    app: main-dashboard
+spec:
+  type: NodePort
+  ports:
+  - port: 5000
+    targetPort: 5000
+    nodePort: 30500
+    protocol: TCP
+    name: http
+  selector:
+    app: main-dashboard

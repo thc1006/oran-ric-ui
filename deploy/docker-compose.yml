@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  main-dashboard:
+    build:
+      context: ../packages/main-dashboard
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - GRAFANA_URL=http://grafana:3000
+      - BEAM_QUERY_URL=http://beam-query-ui:8888
+    volumes:
+      - ~/.kube/config:/home/dashboard/.kube/config:ro
+    networks:
+      - oran-ric-ui
+
+  beam-query-ui:
+    build:
+      context: ../packages/beam-query-ui
+      dockerfile: Dockerfile
+    ports:
+      - "8888:8888"
+    environment:
+      - BACKEND_API_URL=http://kpimon:8081
+    networks:
+      - oran-ric-ui
+
+networks:
+  oran-ric-ui:
+    driver: bridge

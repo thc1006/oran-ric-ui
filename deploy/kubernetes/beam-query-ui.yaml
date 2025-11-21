@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: beam-query-ui
+  namespace: ricxapp
+  labels:
+    app: beam-query-ui
+    version: v2.0.0
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: beam-query-ui
+  template:
+    metadata:
+      labels:
+        app: beam-query-ui
+        version: v2.0.0
+    spec:
+      containers:
+      - name: beam-query-ui
+        image: oran-ric-ui/beam-query-ui:2.0.0
+        ports:
+        - containerPort: 8888
+          name: http
+        env:
+        - name: BACKEND_API_URL
+          value: "http://kpimon:8081"
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 200m
+            memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: beam-query-ui
+  namespace: ricxapp
+  labels:
+    app: beam-query-ui
+spec:
+  type: NodePort
+  ports:
+  - port: 8888
+    targetPort: 8888
+    nodePort: 30888
+    protocol: TCP
+    name: http
+  selector:
+    app: beam-query-ui

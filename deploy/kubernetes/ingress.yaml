@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: oran-ric-ui-ingress
+  namespace: ricxapp
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: oran-ric.local
+    http:
+      paths:
+      - path: /()(.*)
+        pathType: Prefix
+        backend:
+          service:
+            name: main-dashboard
+            port:
+              number: 5000
+      - path: /beam-query(/|$)(.*)
+        pathType: Prefix
+        backend:
+          service:
+            name: beam-query-ui
+            port:
+              number: 8888
